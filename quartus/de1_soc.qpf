@@ -1,0 +1,102 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2025  Altera Corporation. All rights reserved.
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, the Altera Quartus Prime License Agreement,
+# the Altera IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Altera and sold by Altera or its authorized distributors.  Please
+# refer to the Altera Software License Subscription Agreements 
+# on the Quartus Prime software download page.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+# Date created = 15:23:26  November 30, 2026
+#
+# -------------------------------------------------------------------------- #
+
+QUARTUS_VERSION = "25.1"
+DATE = "15:23:26  November 30, 2026"
+
+# Revisions
+
+PROJECT_REVISION = "dsp_top_proposed"
+PROJECT_REVISION = "dsp_top_exp_opt_hybrid_rt"
+PROJECT_REVISION = "dsp_top_baseline"
+PROJECT_REVISION = "de1_soc"
+PROJECT_REVISION = "baseline"
+PROJECT_REVISION = "proposed"
+PROJECT_REVISION = "dsp_top_baseline_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_6_4"
+PROJECT_REVISION = "dsp_top_exp_hybrid_6_4_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_6_6"
+PROJECT_REVISION = "dsp_top_exp_hybrid_6_6_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_6_8"
+PROJECT_REVISION = "dsp_top_exp_hybrid_6_8_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_6_10"
+PROJECT_REVISION = "dsp_top_exp_hybrid_6_10_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_7_4"
+PROJECT_REVISION = "dsp_top_exp_hybrid_7_4_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_7_6"
+PROJECT_REVISION = "dsp_top_exp_hybrid_7_6_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_7_8"
+PROJECT_REVISION = "dsp_top_exp_hybrid_7_8_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_7_10"
+PROJECT_REVISION = "dsp_top_exp_hybrid_7_10_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_8_4"
+PROJECT_REVISION = "dsp_top_exp_hybrid_8_4_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_8_6"
+PROJECT_REVISION = "dsp_top_exp_hybrid_8_6_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_8_8"
+PROJECT_REVISION = "dsp_top_exp_hybrid_8_8_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_8_10"
+PROJECT_REVISION = "dsp_top_exp_hybrid_8_10_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_9_4"
+PROJECT_REVISION = "dsp_top_exp_hybrid_9_4_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_9_6"
+PROJECT_REVISION = "dsp_top_exp_hybrid_9_6_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_9_8"
+PROJECT_REVISION = "dsp_top_exp_hybrid_9_8_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_9_10"
+PROJECT_REVISION = "dsp_top_exp_hybrid_9_10_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_10_4"
+PROJECT_REVISION = "dsp_top_exp_hybrid_10_4_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_10_6"
+PROJECT_REVISION = "dsp_top_exp_hybrid_10_6_rt"
+PROJECT_REVISION = "dsp_top_exp_hybrid_10_8"
+PROJECT_REVISION = "dsp_top_exp_hybrid_10_8_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf1_16_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf1_14_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf1_12_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf1_10_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf1_8_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf2_16_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf2_14_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf2_12_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf2_10_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf2_8_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf3_16_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf3_14_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf3_12_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf3_10_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_hbf3_8_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_cic_in_16_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_cic_in_14_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_cic_in_12_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_cic_in_10_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_cic_in_8_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_cordic_16_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_cordic_14_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_cordic_12_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_cordic_10_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_ang_16_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_ang_14_rt"
+PROJECT_REVISION = "dsp_top_exp_prec_joint_rt"

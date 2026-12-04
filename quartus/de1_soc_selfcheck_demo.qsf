@@ -1,0 +1,536 @@
+# quartus/de1_soc_selfcheck_demo.qsf -- DE1-SoC "selfcheck" demo revision (separate from de1_soc_research_demo).
+#
+# Top entity selfcheck_demo/rtl/de1_soc_selfcheck_demo_top.sv = the verified research demo plus
+#   B2  on-board golden-signature check (CRC-32 of the first ROM pass vs Python), PASS/FAIL on HEX5 and HEX2
+#   C1  explore switches SW[9:3]: modulation / bandwidth / quality profile -> all four L = 4, 8, 16, 32
+# Generated from de1_soc_research_demo.qsf: same device, same pins, same source files, plus the three
+# selfcheck_demo RTL files and the switch pins SW[3]..SW[9] (DE1-SoC pin table, Terasic).
+# Output files go to output_files/de1_soc_selfcheck so the research .sof is never overwritten.
+# Needs data/input/qam64_bw100_L16_base_cordic_iq.hex (SEARCH_PATH .. resolves it).
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSEMA5F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY de1_soc_selfcheck_demo_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 20.1.0
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files/de1_soc_selfcheck
+set_global_assignment -name SEARCH_PATH ..
+set_global_assignment -name VERILOG_MACRO "SYNTHESIS=1"
+set_global_assignment -name SDC_FILE selfcheck_demo.sdc
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name TIMING_ANALYZER_MULTICORNER_ANALYSIS ON
+set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+
+# ---- source files (rtl/filelist.f order; packages first; core + proposed wrapper + demo top)
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/common/dsp_common_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/filters/hbf_coeffs_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/cordic/cordic_tables_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/cordic/hybrid_points_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/precision/precision_config.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/adaptive/interp_table_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../selfcheck_demo/rtl/selfcheck_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/filters/hbf.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/filters/cic.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/filters/interpolator.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/cordic/cordic_baseline.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/cordic/acos_unit.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/cordic/angle_lut.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/cordic/hybrid_cordic.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/scs/level_select.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/scs/scs_baseline.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/scs/scs_optimized.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/adaptive/interpolation_selector.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top/dsp_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top/dsp_top_proposed.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../selfcheck_demo/rtl/selfcheck_unit.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top/iq_dac_capture_replay.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../selfcheck_demo/rtl/de1_soc_selfcheck_demo_top.sv
+
+# ---- clock (DE1-SoC User Manual table 3-5)
+set_location_assignment PIN_AF14 -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+
+# ---- push-buttons KEY[3:0], active low (table 3-6); KEY[0] is the reset
+set_location_assignment PIN_AA14 -to KEY[0]
+set_location_assignment PIN_AA15 -to KEY[1]
+set_location_assignment PIN_W15  -to KEY[2]
+set_location_assignment PIN_Y16  -to KEY[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[3]
+
+set_location_assignment PIN_AB12 -to SW[0]
+set_location_assignment PIN_AC12 -to SW[1]
+set_location_assignment PIN_AF9 -to SW[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[2]
+
+# ---- Updated switch pin assignments
+set_location_assignment PIN_AF10 -to SW[3]
+set_location_assignment PIN_AD11 -to SW[4]
+set_location_assignment PIN_AD12 -to SW[5]
+set_location_assignment PIN_AE11 -to SW[6]
+set_location_assignment PIN_AC9 -to SW[7]
+set_location_assignment PIN_AD10 -to SW[8]
+set_location_assignment PIN_AE12 -to SW[9]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[9]
+
+# ---- red LEDs LEDR[9:0] (table 3-8)
+set_location_assignment PIN_V16 -to LEDR[0]
+set_location_assignment PIN_W16 -to LEDR[1]
+set_location_assignment PIN_V17 -to LEDR[2]
+set_location_assignment PIN_V18 -to LEDR[3]
+set_location_assignment PIN_W17 -to LEDR[4]
+set_location_assignment PIN_W19 -to LEDR[5]
+set_location_assignment PIN_Y19 -to LEDR[6]
+set_location_assignment PIN_W20 -to LEDR[7]
+set_location_assignment PIN_W21 -to LEDR[8]
+set_location_assignment PIN_Y21 -to LEDR[9]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[9]
+
+# ---- I/Q DAC outputs: DE1-SoC GPIO_0
+set_location_assignment PIN_AC18 -to DAC_GPIO[0]
+set_location_assignment PIN_Y17  -to DAC_GPIO[1]
+set_location_assignment PIN_AD17 -to DAC_GPIO[2]
+set_location_assignment PIN_Y18  -to DAC_GPIO[3]
+set_location_assignment PIN_AK16 -to DAC_GPIO[4]
+set_location_assignment PIN_AK18 -to DAC_GPIO[5]
+set_location_assignment PIN_AK19 -to DAC_GPIO[6]
+set_location_assignment PIN_AJ19 -to DAC_GPIO[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DAC_GPIO[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DAC_GPIO[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DAC_GPIO[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DAC_GPIO[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DAC_GPIO[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DAC_GPIO[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DAC_GPIO[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DAC_GPIO[7]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to DAC_GPIO[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to DAC_GPIO[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to DAC_GPIO[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to DAC_GPIO[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to DAC_GPIO[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to DAC_GPIO[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to DAC_GPIO[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to DAC_GPIO[7]
+
+set_instance_assignment -name SLEW_RATE 0 -to DAC_GPIO[0]
+set_instance_assignment -name SLEW_RATE 0 -to DAC_GPIO[1]
+set_instance_assignment -name SLEW_RATE 0 -to DAC_GPIO[2]
+set_instance_assignment -name SLEW_RATE 0 -to DAC_GPIO[3]
+set_instance_assignment -name SLEW_RATE 0 -to DAC_GPIO[4]
+set_instance_assignment -name SLEW_RATE 0 -to DAC_GPIO[5]
+set_instance_assignment -name SLEW_RATE 0 -to DAC_GPIO[6]
+set_instance_assignment -name SLEW_RATE 0 -to DAC_GPIO[7]
+
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[0]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[0]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[1]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[1]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[2]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[2]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[3]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[3]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[4]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[4]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[5]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[5]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[6]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[6]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[7]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[7]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[8]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[8]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to LEDR[9]
+set_instance_assignment -name SLEW_RATE 0 -to LEDR[9]
+
+# HEX0 seven-segment display
+set_location_assignment PIN_AE26 -to HEX0[0]
+set_location_assignment PIN_AE27 -to HEX0[1]
+set_location_assignment PIN_AE28 -to HEX0[2]
+set_location_assignment PIN_AG27 -to HEX0[3]
+set_location_assignment PIN_AF28 -to HEX0[4]
+set_location_assignment PIN_AG28 -to HEX0[5]
+set_location_assignment PIN_AH28 -to HEX0[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[6]
+
+# HEX1 seven-segment display
+set_location_assignment PIN_AJ29 -to HEX1[0]
+set_location_assignment PIN_AH29 -to HEX1[1]
+set_location_assignment PIN_AH30 -to HEX1[2]
+set_location_assignment PIN_AG30 -to HEX1[3]
+set_location_assignment PIN_AF29 -to HEX1[4]
+set_location_assignment PIN_AF30 -to HEX1[5]
+set_location_assignment PIN_AD27 -to HEX1[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[6]
+
+# HEX2 seven-segment display
+set_location_assignment PIN_AB23 -to HEX2[0]
+set_location_assignment PIN_AE29 -to HEX2[1]
+set_location_assignment PIN_AD29 -to HEX2[2]
+set_location_assignment PIN_AC28 -to HEX2[3]
+set_location_assignment PIN_AD30 -to HEX2[4]
+set_location_assignment PIN_AC29 -to HEX2[5]
+set_location_assignment PIN_AC30 -to HEX2[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[6]
+
+# HEX3 seven-segment display
+set_location_assignment PIN_AD26 -to HEX3[0]
+set_location_assignment PIN_AC27 -to HEX3[1]
+set_location_assignment PIN_AD25 -to HEX3[2]
+set_location_assignment PIN_AC25 -to HEX3[3]
+set_location_assignment PIN_AB28 -to HEX3[4]
+set_location_assignment PIN_AB25 -to HEX3[5]
+set_location_assignment PIN_AB22 -to HEX3[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[6]
+
+# HEX4 seven-segment display
+set_location_assignment PIN_AA24 -to HEX4[0]
+set_location_assignment PIN_Y23 -to HEX4[1]
+set_location_assignment PIN_Y24 -to HEX4[2]
+set_location_assignment PIN_W22 -to HEX4[3]
+set_location_assignment PIN_W24 -to HEX4[4]
+set_location_assignment PIN_V23 -to HEX4[5]
+set_location_assignment PIN_W25 -to HEX4[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[6]
+
+# HEX5 seven-segment display
+set_location_assignment PIN_V25 -to HEX5[0]
+set_location_assignment PIN_AA28 -to HEX5[1]
+set_location_assignment PIN_Y27 -to HEX5[2]
+set_location_assignment PIN_AB27 -to HEX5[3]
+set_location_assignment PIN_AB26 -to HEX5[4]
+set_location_assignment PIN_AA26 -to HEX5[5]
+set_location_assignment PIN_AA25 -to HEX5[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[6]
+
+# HEX display output drive strength and slew rate
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX0[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX0[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX0[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX0[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX0[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX0[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX0[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX1[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX1[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX1[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX1[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX1[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX1[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX1[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX2[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX2[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX2[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX2[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX2[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX2[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX2[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX3[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX3[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX3[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX3[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX3[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX3[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX3[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX4[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX4[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX4[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX4[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX4[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX4[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX4[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX5[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX5[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX5[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX5[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX5[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX5[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to HEX5[6]
+
+set_instance_assignment -name SLEW_RATE 0 -to HEX0[0]
+set_instance_assignment -name SLEW_RATE 0 -to HEX0[1]
+set_instance_assignment -name SLEW_RATE 0 -to HEX0[2]
+set_instance_assignment -name SLEW_RATE 0 -to HEX0[3]
+set_instance_assignment -name SLEW_RATE 0 -to HEX0[4]
+set_instance_assignment -name SLEW_RATE 0 -to HEX0[5]
+set_instance_assignment -name SLEW_RATE 0 -to HEX0[6]
+set_instance_assignment -name SLEW_RATE 0 -to HEX1[0]
+set_instance_assignment -name SLEW_RATE 0 -to HEX1[1]
+set_instance_assignment -name SLEW_RATE 0 -to HEX1[2]
+set_instance_assignment -name SLEW_RATE 0 -to HEX1[3]
+set_instance_assignment -name SLEW_RATE 0 -to HEX1[4]
+set_instance_assignment -name SLEW_RATE 0 -to HEX1[5]
+set_instance_assignment -name SLEW_RATE 0 -to HEX1[6]
+set_instance_assignment -name SLEW_RATE 0 -to HEX2[0]
+set_instance_assignment -name SLEW_RATE 0 -to HEX2[1]
+set_instance_assignment -name SLEW_RATE 0 -to HEX2[2]
+set_instance_assignment -name SLEW_RATE 0 -to HEX2[3]
+set_instance_assignment -name SLEW_RATE 0 -to HEX2[4]
+set_instance_assignment -name SLEW_RATE 0 -to HEX2[5]
+set_instance_assignment -name SLEW_RATE 0 -to HEX2[6]
+set_instance_assignment -name SLEW_RATE 0 -to HEX3[0]
+set_instance_assignment -name SLEW_RATE 0 -to HEX3[1]
+set_instance_assignment -name SLEW_RATE 0 -to HEX3[2]
+set_instance_assignment -name SLEW_RATE 0 -to HEX3[3]
+set_instance_assignment -name SLEW_RATE 0 -to HEX3[4]
+set_instance_assignment -name SLEW_RATE 0 -to HEX3[5]
+set_instance_assignment -name SLEW_RATE 0 -to HEX3[6]
+set_instance_assignment -name SLEW_RATE 0 -to HEX4[0]
+set_instance_assignment -name SLEW_RATE 0 -to HEX4[1]
+set_instance_assignment -name SLEW_RATE 0 -to HEX4[2]
+set_instance_assignment -name SLEW_RATE 0 -to HEX4[3]
+set_instance_assignment -name SLEW_RATE 0 -to HEX4[4]
+set_instance_assignment -name SLEW_RATE 0 -to HEX4[5]
+set_instance_assignment -name SLEW_RATE 0 -to HEX4[6]
+set_instance_assignment -name SLEW_RATE 0 -to HEX5[0]
+set_instance_assignment -name SLEW_RATE 0 -to HEX5[1]
+set_instance_assignment -name SLEW_RATE 0 -to HEX5[2]
+set_instance_assignment -name SLEW_RATE 0 -to HEX5[3]
+set_instance_assignment -name SLEW_RATE 0 -to HEX5[4]
+set_instance_assignment -name SLEW_RATE 0 -to HEX5[5]
+set_instance_assignment -name SLEW_RATE 0 -to HEX5[6]
+
+set_global_assignment -name EDA_SIMULATION_TOOL "Questa Altera FPGA (Verilog)"
+set_global_assignment -name EDA_NETLIST_WRITER_OUTPUT_DIR output_files/de1_soc_selfcheck/netlist_inspect -section_id eda_simulation
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+
+# ----------------------------------------------------------------
+# Integrated VGA I/Q waveform display
+# Final target: de1_soc_selfcheck_demo
+# ----------------------------------------------------------------
+
+# VGA waveform controller
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top/vga_waveform_display.sv
+
+# VGA I/Q capture memory IP
+set_global_assignment -name QIP_FILE vga_i_ram.qip
+set_global_assignment -name QIP_FILE vga_q_ram.qip
+
+# ----------------------------------------------------------------
+# VGA pin locations - Terasic DE1-SoC
+# ----------------------------------------------------------------
+
+# VGA Red
+set_location_assignment PIN_F13 -to VGA_R[0]
+set_location_assignment PIN_E12 -to VGA_R[1]
+set_location_assignment PIN_D12 -to VGA_R[2]
+set_location_assignment PIN_C12 -to VGA_R[3]
+set_location_assignment PIN_B12 -to VGA_R[4]
+set_location_assignment PIN_E13 -to VGA_R[5]
+set_location_assignment PIN_C13 -to VGA_R[6]
+set_location_assignment PIN_A13 -to VGA_R[7]
+
+# VGA Green
+set_location_assignment PIN_E11 -to VGA_G[0]
+set_location_assignment PIN_F11 -to VGA_G[1]
+set_location_assignment PIN_G12 -to VGA_G[2]
+set_location_assignment PIN_G11 -to VGA_G[3]
+set_location_assignment PIN_G10 -to VGA_G[4]
+set_location_assignment PIN_H12 -to VGA_G[5]
+set_location_assignment PIN_J10 -to VGA_G[6]
+set_location_assignment PIN_J9  -to VGA_G[7]
+
+# VGA Blue
+set_location_assignment PIN_J14 -to VGA_B[0]
+set_location_assignment PIN_G15 -to VGA_B[1]
+set_location_assignment PIN_F15 -to VGA_B[2]
+set_location_assignment PIN_H14 -to VGA_B[3]
+set_location_assignment PIN_F14 -to VGA_B[4]
+set_location_assignment PIN_H13 -to VGA_B[5]
+set_location_assignment PIN_G13 -to VGA_B[6]
+set_location_assignment PIN_B13 -to VGA_B[7]
+
+# VGA synchronization and clock
+set_location_assignment PIN_A11 -to VGA_CLK
+set_location_assignment PIN_F10 -to VGA_BLANK_N
+set_location_assignment PIN_B11 -to VGA_HS
+set_location_assignment PIN_D11 -to VGA_VS
+set_location_assignment PIN_C10 -to VGA_SYNC_N
+
+# ----------------------------------------------------------------
+# VGA I/O standards
+# ----------------------------------------------------------------
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_CLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_BLANK_N
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_HS
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_VS
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_SYNC_N
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[7]
+
+# ================================================================
+# VGA output drive strength and slew rate
+# ================================================================
+
+# VGA clock and synchronization signals
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_CLK
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_HS
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_VS
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_BLANK_N
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_SYNC_N
+
+set_instance_assignment -name SLEW_RATE 0 -to VGA_CLK
+set_instance_assignment -name SLEW_RATE 0 -to VGA_HS
+set_instance_assignment -name SLEW_RATE 0 -to VGA_VS
+set_instance_assignment -name SLEW_RATE 0 -to VGA_BLANK_N
+set_instance_assignment -name SLEW_RATE 0 -to VGA_SYNC_N
+
+# VGA Red outputs
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_R[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_R[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_R[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_R[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_R[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_R[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_R[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_R[7]
+
+# VGA Green outputs
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_G[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_G[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_G[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_G[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_G[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_G[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_G[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_G[7]
+
+# VGA Blue outputs
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_B[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_B[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_B[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_B[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_B[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_B[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_B[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to VGA_B[7]
+
+# Slow slew rate for RGB outputs
+set_instance_assignment -name SLEW_RATE 0 -to VGA_R[0]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_R[1]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_R[2]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_R[3]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_R[4]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_R[5]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_R[6]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_R[7]
+
+set_instance_assignment -name SLEW_RATE 0 -to VGA_G[0]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_G[1]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_G[2]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_G[3]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_G[4]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_G[5]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_G[6]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_G[7]
+
+set_instance_assignment -name SLEW_RATE 0 -to VGA_B[0]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_B[1]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_B[2]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_B[3]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_B[4]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_B[5]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_B[6]
+set_instance_assignment -name SLEW_RATE 0 -to VGA_B[7]

@@ -1,0 +1,13 @@
+# vsim -c -lib work_w13 tb_level_compare_w13 -do "run -all; quit -f" -l transcript_w13.log 
+# Start time: 13:32:10 on Oct 21,2026
+# Loading sv_std.std
+# Loading work_w13.tb_level_compare_w13
+# Loading work_w13.dsp_common_pkg
+# Loading work_w13.level_select_ref
+# Loading work_w13.level_select_opt
+# run -all
+# PASS: 16384 comparisons
+# ** Note: $finish    : ./tb_level_compare_w13.sv(5)
+#    Time: 163860 ns  Iteration: 1  Instance: /tb_level_compare_w13
+# End time: 13:32:11 on Oct 21,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

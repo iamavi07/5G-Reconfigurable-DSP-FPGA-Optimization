@@ -1,0 +1,195 @@
+"""Baseline vectoring CORDIC (design 5.1). CordicVectoringFixed mirrors rtl/cordic/cordic_baseline.sv.
+
+Stage 0 quadrant fold (x < 0 -> negate both, phi0 = pi), ITER micro-rotations
+with d = -1 if y >= 0 else +1 on W+2-bit Q3.(W-1) registers, gain compensation
+mag = sat_u(rnd_shr(x_ITER * KINV_Q1_15, 15), W-1), phase = (phi0 + z) mod 2^ANG_W.
+All angle constants: alpha(i, ANG_W) = rnd_shr(ALPHA16[i], 16 - ANG_W).
+
+`--emit-pkg` regenerates rtl/cordic/cordic_tables_pkg.sv WHOLE through the
+shared writer `write_cordic_tables_pkg()` (also used by acos_reference.py),
+so the ALPHA16 table, KINV and the acos constants are always consistent.
+"""
+from __future__ import annotations
+
+import math
+import os
+import sys
+
+import numpy as np
+
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+
+from python import config as C  # noqa: E402
+from python.fixed_point import quantizer as Q  # noqa: E402
+
+KINV_Q1_15 = C.KINV_Q1_15
+
+
+def cordic_gain(iter_n: int, i0: int = 0) -> float:
+    k = 1.0
+    for i in range(i0, i0 + iter_n):
+        k *= math.sqrt(1.0 + 2.0 ** (-2 * i))
+    return k
+
+
+def cordic_float(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Float reference: (|v|, atan2(y, x) in [0, 2pi))."""
+    x = np.asarray(x, dtype=np.float64)
+    y = np.asarray(y, dtype=np.float64)
+    return np.hypot(x, y), np.mod(np.arctan2(y, x), 2 * math.pi)
+
+
+class CordicVectoringFixed:
+    def __init__(self, W: int = 16, ANG_W: int = 16, ITER: int = 15):
+        self.W, self.ANG_W, self.ITER = int(W), int(ANG_W), int(ITER)
+        if not (C.W_MIN <= self.W <= C.W_MAX and C.W_MIN <= self.ANG_W <= C.ANG_W_MAX):
+            raise ValueError(f"CORDIC widths W={W} ANG_W={ANG_W} outside {C.W_MIN}..{C.W_MAX}")
+        if not (1 <= self.ITER <= Q.ALPHA_N):
+            raise ValueError(f"ITER={ITER} outside 1..{Q.ALPHA_N}")
+        self.alphas = [int(Q.alpha(i, self.ANG_W)) for i in range(self.ITER)]
+        self.n_sat = 0
+
+    @property
+    def zero_phase(self) -> int:
+        """phase_out for x = y = 0: sum of alphas mod 2^ANG_W (18182 at 16/16/15)."""
+        return sum(self.alphas) % (1 << self.ANG_W)
+
+    def run(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        W, AW = self.W, self.ANG_W
+        x = np.asarray(x, dtype=np.int64)
+        y = np.asarray(y, dtype=np.int64)
+        neg = x < 0
+        xr = np.where(neg, -x, x)
+        yr = np.where(neg, -y, y)
+        phi0 = np.where(neg, np.int64(1 << (AW - 1)), np.int64(0))
+        z = np.zeros_like(x)
+        for i in range(self.ITER):
+            d = Q.cordic_dir(yr)
+            xs = np.right_shift(xr, i)
+            ys = np.right_shift(yr, i)
+            xr, yr = Q.wrap_s(xr - d * ys, W + 2), Q.wrap_s(yr + d * xs, W + 2)
+            z = Q.wrap_s(z - d * np.int64(self.alphas[i]), AW + 1)
+        m = Q.rnd_shr(xr * np.int64(KINV_Q1_15), 15)
+        self.n_sat += Q.count_sat_u(m, W - 1)
+        mag = Q.sat_u(m, W - 1)
+        phase = (phi0 + z) & np.int64((1 << AW) - 1)
+        return mag, phase
+
+    def step(self, x: int, y: int) -> tuple[int, int]:
+        W, AW = self.W, self.ANG_W
+        x, y = int(x), int(y)
+        neg = x < 0
+        xr, yr = (-x, -y) if neg else (x, y)
+        phi0 = (1 << (AW - 1)) if neg else 0
+        z = 0
+        for i in range(self.ITER):
+            d = -1 if yr >= 0 else 1
+            xs, ys = xr >> i, yr >> i
+            xr, yr = int(Q.wrap_s(xr - d * ys, W + 2)), int(Q.wrap_s(yr + d * xs, W + 2))
+            z = int(Q.wrap_s(z - d * self.alphas[i], AW + 1))
+        m = int(Q.rnd_shr(xr * KINV_Q1_15, 15))
+        mag = min(max(m, 0), (1 << (W - 1)) - 1)
+        return mag, (phi0 + z) & ((1 << AW) - 1)
+
+
+# --------------------------------------------------------------------------
+# Shared package writer (D1): cordic_tables_pkg.sv is always written whole
+# --------------------------------------------------------------------------
+def cordic_tables_gen_hash(acos: dict) -> str:
+    return C.gen_hash({"generator": "cordic_tables_pkg", "alpha16": [int(a) for a in Q.ALPHA16],
+                       "kinv_q1_15": KINV_Q1_15, "acos_sched": list(acos["sched"]),
+                       "acos_int_bits": int(acos["int_bits"]), "acos_gate_ok": int(acos["gate_ok"]),
+                       "gate_rad": C.ACOS_GATE_RAD})
+
+
+def render_cordic_tables_pkg(acos: dict) -> str:
+    ghash = cordic_tables_gen_hash(acos)
+    n = Q.ALPHA_N
+    packed = 0
+    for i, a in enumerate(Q.ALPHA16):
+        packed |= (int(a) & 0xFFFF) << (16 * i)
+    sched = list(acos["sched"])
+    ns = len(sched)
+    sp = 0
+    for s, i in enumerate(sched):
+        sp |= (int(i) & 0x1F) << (5 * s)
+    gate = int(acos["gate_ok"])
+    alpha_head = ", ".join(str(int(a)) for a in Q.ALPHA16[:16])
+    lines = [
+        "// rtl/cordic/cordic_tables_pkg.sv -- GENERATED by python/cordic/cordic_reference.py --emit-pkg and",
+        "// python/cordic/acos_reference.py --emit-pkg (one shared writer, written whole); do not edit.",
+        f"// gen_hash = {ghash}",
+        f"// ALPHA16[i] = round(atan(2^-i) / 2pi * 2^16): {alpha_head}, ...",
+        "// alpha_of(i, ang_w) = rnd_shr(ALPHA16[i], 16 - ang_w) is the ONLY narrowing rule (design 5.1).",
+        f"// acos: schedule {sched} ({ns} stages), ACOS_INT_BITS {acos['int_bits']}, gate pi/128 passed at",
+        f"//       {bin(gate).count('1')} of 81 (W, ANG_W) pairs; ACOS_GATE_OK bit index = (W-8)*9 + (ANG_W-8).",
+        "package cordic_tables_pkg;",
+        f"  localparam int ALPHA_N = {n};",
+        f"  localparam logic [ALPHA_N*16-1:0] ALPHA16_TBL = {n * 16}'h{packed:0{n * 4}x};",
+        "  // Narrow a 16-bit BAM constant to ang_w bits with round-half-up (elaboration-time use).",
+        "  function automatic logic [15:0] alpha_of(input int i, input int ang_w);",
+        "    logic [16:0] a;",
+        "    int s;",
+        "    a = {1'b0, ALPHA16_TBL[i*16 +: 16]};",
+        "    s = 16 - ang_w;",
+        "    if (s <= 0) return a[15:0];",
+        "    a = a + (17'd1 << (s - 1));",
+        "    return a[15:0] >> s;",
+        "  endfunction",
+        f"  localparam logic [15:0] KINV_Q1_15 = 16'd{KINV_Q1_15};",
+        f"  localparam int ACOS_NSTAGES = {ns};",
+        f"  localparam logic [ACOS_NSTAGES*5-1:0] ACOS_SCHED = {ns * 5}'h{sp:0{(ns * 5 + 3) // 4}x};",
+        f"  localparam int ACOS_INT_BITS = {int(acos['int_bits'])};",
+        f"  localparam logic [9*9-1:0] ACOS_GATE_OK = 81'h{gate:021x};",
+        "  function automatic int acos_gate_idx(input int w, input int ang_w);",
+        "    return (w - 8) * 9 + (ang_w - 8);",
+        "  endfunction",
+        "endpackage",
+        "",
+        "`ifndef SYNTHESIS",
+        "// Simulation-only self-check (also provides a root module for a standalone compile).",
+        "module cordic_tables_pkg_check;",
+        "  import cordic_tables_pkg::*;",
+        "  initial begin",
+        f"    if (ALPHA16_TBL[0 +: 16] != 16'd{int(Q.ALPHA16[0])}) $fatal(1, \"cordic_tables_pkg: ALPHA16[0]\");",
+        f"    if (alpha_of(0, 8) != 16'd{int(Q.alpha(0, 8))}) $fatal(1, \"cordic_tables_pkg: alpha_of(0,8)\");",
+        f"    if (alpha_of(3, 12) != 16'd{int(Q.alpha(3, 12))}) $fatal(1, \"cordic_tables_pkg: alpha_of(3,12)\");",
+        "    if (ACOS_GATE_OK[acos_gate_idx(16, 16)] != 1'b1) $fatal(1, \"cordic_tables_pkg: gate (16,16) must pass\");",
+        "  end",
+        "endmodule",
+        "`endif",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def write_cordic_tables_pkg(acos: dict, path: str = C.CORDIC_TABLES_PKG_SV) -> str:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as fh:
+        fh.write(render_cordic_tables_pkg(acos))
+    return cordic_tables_gen_hash(acos)
+
+
+def _main(argv: list[str]) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="baseline CORDIC reference / cordic_tables_pkg writer")
+    ap.add_argument("--emit-pkg", action="store_true")
+    ap.add_argument("--pkg", default=C.CORDIC_TABLES_PKG_SV)
+    a = ap.parse_args(argv)
+    print("ALPHA16 head:", [int(v) for v in Q.ALPHA16[:16]], "sum(i<15) =", int(np.sum(Q.ALPHA16[:15])))
+    print(f"KINV_Q1_15 = {KINV_Q1_15} (K = {cordic_gain(15):.6f})")
+    if a.emit_pkg:
+        from python.cordic.acos_reference import acos_constants
+        acos = acos_constants()
+        if not acos["default_ok_16_16"]:
+            print("FAIL: default acos schedule fails the gate at (16,16)")
+            return 1
+        gh = write_cordic_tables_pkg(acos, a.pkg)
+        print(f"wrote {a.pkg} (gen_hash {gh}, gate pass count {bin(acos['gate_ok']).count('1')}/81)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(_main(sys.argv[1:]))
