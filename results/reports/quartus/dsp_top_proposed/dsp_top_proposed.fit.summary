@@ -1,0 +1,20 @@
+Fitter Status : Successful - Mon Nov 30 15:26:37 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : dsp_top_proposed
+Top-level Entity Name : dsp_top_proposed
+Family : Cyclone V
+Device : 5CSEMA5F31C6
+Timing Models : Final
+Logic utilization (in ALMs) : 2,085 / 32,070 ( 7 % )
+Total registers : 2732
+Total pins : 2 / 457 ( < 1 % )
+Total virtual pins : 124
+Total block memory bits : 483 / 4,065,280 ( < 1 % )
+Total RAM Blocks : 2 / 397 ( < 1 % )
+Total DSP Blocks : 18 / 87 ( 21 % )
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 0 / 6 ( 0 % )
+Total DLLs : 0 / 4 ( 0 % )

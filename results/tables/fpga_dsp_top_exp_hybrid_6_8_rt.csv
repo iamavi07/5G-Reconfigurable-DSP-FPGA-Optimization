@@ -1,0 +1,4 @@
+# FPGA metrics of Quartus revision dsp_top_exp_hybrid_6_8_rt (Cyclone V 5CSEMA5F31C6, de1_soc.sdc 100 MHz target, slow 1100 mV 85 C
+# model); every value comes from a report file named in `source` or is the literal TBM (quartus/extract_reports.py)
+revision,alms,registers,dsp_blocks,m10k_bits,m10k_blocks,fmax_mhz,setup_slack_ns,static_mw,dynamic_mw,total_mw,power_coverage_pct,source
+dsp_top_exp_hybrid_6_8_rt,2492,3207,18,519,2,78.34,-2.765,411.56,52.87,472.97,0,results\reports\quartus\dsp_top_exp_hybrid_6_8_rt\dsp_top_exp_hybrid_6_8_rt.fit.summary; results\reports\quartus\dsp_top_exp_hybrid_6_8_rt\dsp_top_exp_hybrid_6_8_rt.sta.rpt; results\reports\quartus\dsp_top_exp_hybrid_6_8_rt\dsp_top_exp_hybrid_6_8_rt.pow.rpt

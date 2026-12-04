@@ -1,0 +1,185 @@
+{
+  "params": {
+    "sweep_set": "mod2_bw0_L16_m3;mod2_bw1_L16_m3;mod2_bw2_L16_m3;mod3_bw0_L16_m3;mod3_bw1_L16_m3;mod3_bw2_L16_m3",
+    "m_evm": 0.05,
+    "m_aclr": 0.5,
+    "n_sym": 512,
+    "seed": 23130,
+    "hybrid_point": "lut_addr_w=6/iter_h=8",
+    "i0": 4,
+    "ang_admissible": "13..16",
+    "rounding": "round_half_up",
+    "guard_profile1": "evm<=8.0%/aclr<=-30.0dB",
+    "cfg_hash": "53c2ac036aba4e9883d020326866d5ef3d6ebfed",
+    "area_alm": "TBM"
+  },
+  "selected_one_at_a_time": {
+    "hbf1": 11,
+    "hbf2": 11,
+    "hbf3": 11,
+    "cic_in": 11,
+    "cordic": 13,
+    "ang": 14
+  },
+  "joint": {
+    "hbf1": 11,
+    "hbf2": 11,
+    "hbf3": 11,
+    "cic_in": 11,
+    "cordic": 13,
+    "ang": 14
+  },
+  "backoff_trail": [
+    {
+      "cfg": {
+        "hbf1": 11,
+        "hbf2": 11,
+        "hbf3": 11,
+        "cic_in": 11,
+        "cordic": 13,
+        "ang": 14
+      },
+      "accepted": true,
+      "worst_evm_pct": 0.2699696213880069,
+      "worst_aclr_db": -50.72997446696234
+    }
+  ],
+  "refused": [
+    {
+      "key": "cordic",
+      "width": 11,
+      "reason": "ACOS_GATE_OK[(11,16)]==0"
+    },
+    {
+      "key": "cordic",
+      "width": 9,
+      "reason": "ACOS_GATE_OK[(9,16)]==0"
+    },
+    {
+      "key": "cordic",
+      "width": 8,
+      "reason": "ACOS_GATE_OK[(8,16)]==0"
+    },
+    {
+      "key": "ang",
+      "width": 12,
+      "reason": "ang<I0+ITER_H+1=13"
+    },
+    {
+      "key": "ang",
+      "width": 11,
+      "reason": "ang<I0+ITER_H+1=13"
+    },
+    {
+      "key": "ang",
+      "width": 10,
+      "reason": "ACOS_GATE_OK[(16,10)]==0"
+    },
+    {
+      "key": "ang",
+      "width": 9,
+      "reason": "ACOS_GATE_OK[(16,9)]==0"
+    },
+    {
+      "key": "ang",
+      "width": 8,
+      "reason": "ACOS_GATE_OK[(16,8)]==0"
+    }
+  ],
+  "base_results": [
+    {
+      "mod_sel": 2,
+      "bw_sel": 0,
+      "L": 16,
+      "mode": 3,
+      "evm_pct": 0.1382335842528107,
+      "aclr_db": -54.83339155459835
+    },
+    {
+      "mod_sel": 2,
+      "bw_sel": 1,
+      "L": 16,
+      "mode": 3,
+      "evm_pct": 0.17537405923573765,
+      "aclr_db": -53.62479539728931
+    },
+    {
+      "mod_sel": 2,
+      "bw_sel": 2,
+      "L": 16,
+      "mode": 3,
+      "evm_pct": 0.2598612954196062,
+      "aclr_db": -51.57916598947722
+    },
+    {
+      "mod_sel": 3,
+      "bw_sel": 0,
+      "L": 16,
+      "mode": 3,
+      "evm_pct": 0.12706631628034373,
+      "aclr_db": -55.66338613989879
+    },
+    {
+      "mod_sel": 3,
+      "bw_sel": 1,
+      "L": 16,
+      "mode": 3,
+      "evm_pct": 0.16440794223733818,
+      "aclr_db": -53.96660065746257
+    },
+    {
+      "mod_sel": 3,
+      "bw_sel": 2,
+      "L": 16,
+      "mode": 3,
+      "evm_pct": 0.2620332427614951,
+      "aclr_db": -51.068313906559524
+    }
+  ],
+  "accepted_widths": {
+    "hbf1": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "hbf2": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "hbf3": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "cic_in": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "cordic": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "ang": [
+      14,
+      15,
+      16
+    ]
+  },
+  "wall_s": 13.268420457839966
+}

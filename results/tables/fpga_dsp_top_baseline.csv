@@ -1,0 +1,4 @@
+# FPGA metrics of Quartus revision dsp_top_baseline (Cyclone V 5CSEMA5F31C6, de1_soc.sdc 100 MHz target, slow 1100 mV 85 C
+# model); every value comes from a report file named in `source` or is the literal TBM (quartus/extract_reports.py)
+revision,alms,registers,dsp_blocks,m10k_bits,m10k_blocks,fmax_mhz,setup_slack_ns,static_mw,dynamic_mw,total_mw,power_coverage_pct,source
+dsp_top_baseline,2411,3218,16,519,2,79.03,-2.654,411.44,33.18,453.16,5.7,results\reports\quartus\dsp_top_baseline\dsp_top_baseline.fit.summary; results\reports\quartus\dsp_top_baseline\dsp_top_baseline.sta.rpt; results\reports\quartus\dsp_top_baseline\dsp_top_baseline.pow.rpt

@@ -1,0 +1,1536 @@
+Timing Analyzer report for dsp_top_baseline
+Mon Nov 30 15:15:20 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow 1100mV 85C Model Fmax Summary
+  7. Timing Closure Recommendations
+  8. Slow 1100mV 85C Model Setup Summary
+  9. Slow 1100mV 85C Model Hold Summary
+ 10. Slow 1100mV 85C Model Recovery Summary
+ 11. Slow 1100mV 85C Model Removal Summary
+ 12. Slow 1100mV 85C Model Minimum Pulse Width Summary
+ 13. Slow 1100mV 85C Model Metastability Summary
+ 14. Slow 1100mV 0C Model Fmax Summary
+ 15. Slow 1100mV 0C Model Setup Summary
+ 16. Slow 1100mV 0C Model Hold Summary
+ 17. Slow 1100mV 0C Model Recovery Summary
+ 18. Slow 1100mV 0C Model Removal Summary
+ 19. Slow 1100mV 0C Model Minimum Pulse Width Summary
+ 20. Slow 1100mV 0C Model Metastability Summary
+ 21. Fast 1100mV 85C Model Setup Summary
+ 22. Fast 1100mV 85C Model Hold Summary
+ 23. Fast 1100mV 85C Model Recovery Summary
+ 24. Fast 1100mV 85C Model Removal Summary
+ 25. Fast 1100mV 85C Model Minimum Pulse Width Summary
+ 26. Fast 1100mV 85C Model Metastability Summary
+ 27. Fast 1100mV 0C Model Setup Summary
+ 28. Fast 1100mV 0C Model Hold Summary
+ 29. Fast 1100mV 0C Model Recovery Summary
+ 30. Fast 1100mV 0C Model Removal Summary
+ 31. Fast 1100mV 0C Model Minimum Pulse Width Summary
+ 32. Fast 1100mV 0C Model Metastability Summary
+ 33. Multicorner Timing Analysis Summary
+ 34. Board Trace Model Assignments
+ 35. Input Transition Times
+ 36. Signal Integrity Metrics (Slow 1100mv 0c Model)
+ 37. Signal Integrity Metrics (Slow 1100mv 85c Model)
+ 38. Signal Integrity Metrics (Fast 1100mv 0c Model)
+ 39. Signal Integrity Metrics (Fast 1100mv 85c Model)
+ 40. Setup Transfers
+ 41. Hold Transfers
+ 42. Recovery Transfers
+ 43. Removal Transfers
+ 44. Report TCCS
+ 45. Report RSKM
+ 46. Unconstrained Paths Summary
+ 47. Clock Status Summary
+ 48. Unconstrained Input Ports
+ 49. Unconstrained Output Ports
+ 50. Unconstrained Input Ports
+ 51. Unconstrained Output Ports
+ 52. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++---------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                         ;
++-----------------------+---------------------------------------------------------+
+; Quartus Prime Version ; Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                                  ;
+; Revision Name         ; dsp_top_baseline                                        ;
+; Device Family         ; Cyclone V                                               ;
+; Device Name           ; 5CSEMA5F31C6                                            ;
+; Timing Models         ; Final                                                   ;
+; Delay Model           ; Combined                                                ;
+; Rise/Fall Delays      ; Enabled                                                 ;
++-----------------------+---------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.30        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;  10.2%      ;
+;     Processor 3            ;   9.8%      ;
+;     Processor 4            ;   9.6%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------+
+; SDC File List                                     ;
++---------------+--------+--------------------------+
+; SDC File Path ; Status ; Read at                  ;
++---------------+--------+--------------------------+
+; de1_soc.sdc   ; OK     ; Mon Nov 30 15:15:17 2026 ;
++---------------+--------+--------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                         ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 10.000 ; 100.0 MHz ; 0.000 ; 5.000 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++-------------------------------------------------+
+; Slow 1100mV 85C Model Fmax Summary              ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 79.03 MHz ; 79.03 MHz       ; clk        ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1100mV 85C Model Setup Summary ;
++-------+--------+--------------------+
+; Clock ; Slack  ; End Point TNS      ;
++-------+--------+--------------------+
+; clk   ; -2.654 ; -109.521           ;
++-------+--------+--------------------+
+
+
++------------------------------------+
+; Slow 1100mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.207 ; 0.000              ;
++-------+-------+--------------------+
+
+
++----------------------------------------+
+; Slow 1100mV 85C Model Recovery Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 8.710 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++---------------------------------------+
+; Slow 1100mV 85C Model Removal Summary ;
++-------+-------+-----------------------+
+; Clock ; Slack ; End Point TNS         ;
++-------+-------+-----------------------+
+; clk   ; 0.470 ; 0.000                 ;
++-------+-------+-----------------------+
+
+
++---------------------------------------------------+
+; Slow 1100mV 85C Model Minimum Pulse Width Summary ;
++-------+-------+-----------------------------------+
+; Clock ; Slack ; End Point TNS                     ;
++-------+-------+-----------------------------------+
+; clk   ; 3.861 ; 0.000                             ;
++-------+-------+-----------------------------------+
+
+
+-----------------------------------------------
+; Slow 1100mV 85C Model Metastability Summary ;
+-----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 19
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 7.986 ns
+
+
+
+
++------------------------------------------------+
+; Slow 1100mV 0C Model Fmax Summary              ;
++----------+-----------------+------------+------+
+; Fmax     ; Restricted Fmax ; Clock Name ; Note ;
++----------+-----------------+------------+------+
+; 78.0 MHz ; 78.0 MHz        ; clk        ;      ;
++----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1100mV 0C Model Setup Summary ;
++-------+--------+-------------------+
+; Clock ; Slack  ; End Point TNS     ;
++-------+--------+-------------------+
+; clk   ; -2.820 ; -118.935          ;
++-------+--------+-------------------+
+
+
++-----------------------------------+
+; Slow 1100mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.110 ; 0.000             ;
++-------+-------+-------------------+
+
+
++---------------------------------------+
+; Slow 1100mV 0C Model Recovery Summary ;
++-------+-------+-----------------------+
+; Clock ; Slack ; End Point TNS         ;
++-------+-------+-----------------------+
+; clk   ; 8.805 ; 0.000                 ;
++-------+-------+-----------------------+
+
+
++--------------------------------------+
+; Slow 1100mV 0C Model Removal Summary ;
++-------+-------+----------------------+
+; Clock ; Slack ; End Point TNS        ;
++-------+-------+----------------------+
+; clk   ; 0.391 ; 0.000                ;
++-------+-------+----------------------+
+
+
++--------------------------------------------------+
+; Slow 1100mV 0C Model Minimum Pulse Width Summary ;
++-------+-------+----------------------------------+
+; Clock ; Slack ; End Point TNS                    ;
++-------+-------+----------------------------------+
+; clk   ; 3.804 ; 0.000                            ;
++-------+-------+----------------------------------+
+
+
+----------------------------------------------
+; Slow 1100mV 0C Model Metastability Summary ;
+----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 19
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 8.119 ns
+
+
+
+
++-------------------------------------+
+; Fast 1100mV 85C Model Setup Summary ;
++-------+-------+---------------------+
+; Clock ; Slack ; End Point TNS       ;
++-------+-------+---------------------+
+; clk   ; 2.997 ; 0.000               ;
++-------+-------+---------------------+
+
+
++------------------------------------+
+; Fast 1100mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.115 ; 0.000              ;
++-------+-------+--------------------+
+
+
++----------------------------------------+
+; Fast 1100mV 85C Model Recovery Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 9.207 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++---------------------------------------+
+; Fast 1100mV 85C Model Removal Summary ;
++-------+-------+-----------------------+
+; Clock ; Slack ; End Point TNS         ;
++-------+-------+-----------------------+
+; clk   ; 0.246 ; 0.000                 ;
++-------+-------+-----------------------+
+
+
++---------------------------------------------------+
+; Fast 1100mV 85C Model Minimum Pulse Width Summary ;
++-------+-------+-----------------------------------+
+; Clock ; Slack ; End Point TNS                     ;
++-------+-------+-----------------------------------+
+; clk   ; 3.804 ; 0.000                             ;
++-------+-------+-----------------------------------+
+
+
+-----------------------------------------------
+; Fast 1100mV 85C Model Metastability Summary ;
+-----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 19
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 8.581 ns
+
+
+
+
++------------------------------------+
+; Fast 1100mV 0C Model Setup Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 3.411 ; 0.000              ;
++-------+-------+--------------------+
+
+
++-----------------------------------+
+; Fast 1100mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.055 ; 0.000             ;
++-------+-------+-------------------+
+
+
++---------------------------------------+
+; Fast 1100mV 0C Model Recovery Summary ;
++-------+-------+-----------------------+
+; Clock ; Slack ; End Point TNS         ;
++-------+-------+-----------------------+
+; clk   ; 9.286 ; 0.000                 ;
++-------+-------+-----------------------+
+
+
++--------------------------------------+
+; Fast 1100mV 0C Model Removal Summary ;
++-------+-------+----------------------+
+; Clock ; Slack ; End Point TNS        ;
++-------+-------+----------------------+
+; clk   ; 0.193 ; 0.000                ;
++-------+-------+----------------------+
+
+
++--------------------------------------------------+
+; Fast 1100mV 0C Model Minimum Pulse Width Summary ;
++-------+-------+----------------------------------+
+; Clock ; Slack ; End Point TNS                    ;
++-------+-------+----------------------------------+
+; clk   ; 3.795 ; 0.000                            ;
++-------+-------+----------------------------------+
+
+
+----------------------------------------------
+; Fast 1100mV 0C Model Metastability Summary ;
+----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 19
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 8.770 ns
+
+
+
+
++--------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                            ;
++------------------+----------+-------+----------+---------+---------------------+
+; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+----------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -2.820   ; 0.055 ; 8.710    ; 0.193   ; 3.795               ;
+;  clk             ; -2.820   ; 0.055 ; 8.710    ; 0.193   ; 3.795               ;
+; Design-wide TNS  ; -118.935 ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  clk             ; -118.935 ; 0.000 ; 0.000    ; 0.000   ; 0.000               ;
++------------------+----------+-------+----------+---------+---------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                          ;
++-----+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++-----+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++----------------------------------------------------------+
+; Input Transition Times                                   ;
++-------+--------------+-----------------+-----------------+
+; Pin   ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-------+--------------+-----------------+-----------------+
+; clk   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; rst_n ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
++-------+--------------+-----------------+-----------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1100mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1100mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1100mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1100mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 5765617  ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 5765617  ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Recovery Transfers                                                ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 23       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Removal Transfers                                                 ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 23       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 35    ; 35   ;
+; Unconstrained Input Port Paths  ; 800   ; 800  ;
+; Unconstrained Output Ports      ; 77    ; 77   ;
+; Unconstrained Output Port Paths ; 77    ; 77   ;
++---------------------------------+-------+------+
+
+
++-------------------------------------+
+; Clock Status Summary                ;
++--------+-------+------+-------------+
+; Target ; Clock ; Type ; Status      ;
++--------+-------+------+-------------+
+; clk    ; clk   ; Base ; Constrained ;
++--------+-------+------+-------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                          ;
++-------------+--------------------------------------------------------------------------------------+
+; Input Port  ; Comment                                                                              ;
++-------------+--------------------------------------------------------------------------------------+
+; i_in[0]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[1]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[2]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[3]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[4]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[5]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[6]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[7]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[8]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[9]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[10]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[11]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[12]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[13]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[14]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[15]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; in_valid    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; mode_sel[0] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; mode_sel[1] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[0]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[1]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[2]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[3]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[4]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[5]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[6]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[7]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[8]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[9]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[10]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[11]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[12]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[13]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[14]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[15]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+--------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                            ;
++---------------+---------------------------------------------------------------------------------------+
+; Output Port   ; Comment                                                                               ;
++---------------+---------------------------------------------------------------------------------------+
+; amp_out[0]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[1]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[2]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[3]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[4]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[5]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[6]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[0]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[1]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[2]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[3]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[4]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[5]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[6]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[7]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[8]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[9]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[10]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[11]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[12]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[13]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[14]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[15]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[0]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[1]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[2]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[3]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[4]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[5]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[6]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[7]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[8]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[9]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[10]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[11]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[12]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[13]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[14]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[15]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_valid      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; level_out[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; level_out[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; level_out[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; out_valid     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[0] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[1] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[2] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[3] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[4] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[5] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[6] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[0] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[1] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[2] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[3] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[4] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[5] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[6] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[6]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++---------------+---------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                          ;
++-------------+--------------------------------------------------------------------------------------+
+; Input Port  ; Comment                                                                              ;
++-------------+--------------------------------------------------------------------------------------+
+; i_in[0]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[1]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[2]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[3]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[4]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[5]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[6]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[7]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[8]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[9]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[10]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[11]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[12]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[13]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[14]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; i_in[15]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; in_valid    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; mode_sel[0] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; mode_sel[1] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[0]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[1]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[2]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[3]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[4]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[5]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[6]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[7]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[8]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[9]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[10]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[11]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[12]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[13]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[14]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; q_in[15]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+--------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                            ;
++---------------+---------------------------------------------------------------------------------------+
+; Output Port   ; Comment                                                                               ;
++---------------+---------------------------------------------------------------------------------------+
+; amp_out[0]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[1]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[2]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[3]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[4]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[5]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; amp_out[6]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[0]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[1]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[2]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[3]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[4]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[5]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[6]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[7]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[8]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[9]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[10]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[11]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[12]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[13]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[14]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_i_out[15]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[0]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[1]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[2]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[3]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[4]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[5]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[6]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[7]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[8]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[9]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[10]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[11]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[12]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[13]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[14]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_q_out[15]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iq_valid      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; level_out[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; level_out[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; level_out[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; out_valid     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[0] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[1] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[2] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[3] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[4] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[5] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase1_out[6] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[0] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[1] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[2] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[3] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[4] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[5] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase2_out[6] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; phase_out[6]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sat_flags[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; theta_out[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++---------------+---------------------------------------------------------------------------------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Mon Nov 30 15:15:15 2026
+Info: Command: quartus_sta de1_soc -c dsp_top_baseline --do_report_timing
+Info: qsta_default_script.tcl version: #1
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Info (332104): Reading SDC File: 'de1_soc.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1100mV 85C Model
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case setup slack is -2.654
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -2.654            -109.521 clk 
+Info (332146): Worst-case hold slack is 0.207
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.207               0.000 clk 
+Info (332146): Worst-case recovery slack is 8.710
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     8.710               0.000 clk 
+Info (332146): Worst-case removal slack is 0.470
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.470               0.000 clk 
+Info (332146): Worst-case minimum pulse width slack is 3.861
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     3.861               0.000 clk 
+Info (332114): Report Metastability: Found 19 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 19
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 7.986 ns
+    Info (332114): 
+Info (332115): Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -2.654
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -setup
+    Info (332115): -stdout
+Info (332115): Path #1: Setup slack is -2.654 (VIOLATED)
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[1][0]
+    Info (332115): To Node      : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      4.639      4.639  R        clock network delay
+    Info (332115):      4.639      0.000     uTco  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[1][0]
+    Info (332115):      7.683      3.044 RF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Add5~8|resulta[9]
+    Info (332115):      8.860      1.177 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult2~mac|by[9]
+    Info (332115):     10.907      2.047 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Mult2~mac|resulta[0]
+    Info (332115):     12.098      1.191 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult3~mac|by[0]
+    Info (332115):     14.145      2.047 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Mult3~mac|resulta[24]
+    Info (332115):     15.196      1.051 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult4~mac|bx[6]
+    Info (332115):     16.987      1.791 FR  CELL  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):     10.000     10.000           latch edge time
+    Info (332115):     14.100      4.100  R        clock network delay
+    Info (332115):     14.503      0.403           clock pessimism removed
+    Info (332115):     14.333     -0.170           clock uncertainty
+    Info (332115):     14.333      0.000     uTsu  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): 
+    Info (332115): Data Arrival Time  :    16.987
+    Info (332115): Data Required Time :    14.333
+    Info (332115): Slack              :    -2.654 (VIOLATED)
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 hold paths (0 violated).  Worst case slack is 0.207
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -hold
+    Info (332115): -stdout
+Info (332115): Path #1: Hold slack is 0.207 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|line[8][4]
+    Info (332115): To Node      : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      3.828      3.828  R        clock network delay
+    Info (332115):      3.828      0.000     uTco  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|line[8][4]
+    Info (332115):      3.828      0.000 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|line[8][4]|q
+    Info (332115):      4.022      0.194 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Add0~17|dataf
+    Info (332115):      4.090      0.068 FR  CELL  u_core|u_interp|g_ch[0].u_hbf1|Add0~17|sumout
+    Info (332115):      4.323      0.233 RR    IC  u_core|u_interp|g_ch[0].u_hbf1|Add5~8|by[4]
+    Info (332115):      4.423      0.100 RF  CELL  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           latch edge time
+    Info (332115):      4.639      4.639  R        clock network delay
+    Info (332115):      4.216     -0.423           clock pessimism removed
+    Info (332115):      4.216      0.000           clock uncertainty
+    Info (332115):      4.216      0.000      uTh  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     4.423
+    Info (332115): Data Required Time :     4.216
+    Info (332115): Slack              :     0.207 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 recovery paths (0 violated).  Worst case slack is 8.710
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -recovery
+    Info (332115): -stdout
+Info (332115): Path #1: Recovery slack is 8.710 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115): To Node      : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a10
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      4.400      4.400  R        clock network delay
+    Info (332115):      4.400      0.000     uTco  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115):      4.400      0.000 FF  CELL  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|dffe7|q
+    Info (332115):      4.981      0.581 FF    IC  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|altsyncram5|ram_block8a0|clr0
+    Info (332115):      5.550      0.569 FR  CELL  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a10
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):     10.000     10.000           latch edge time
+    Info (332115):     14.003      4.003  R        clock network delay
+    Info (332115):     14.430      0.427           clock pessimism removed
+    Info (332115):     14.260     -0.170           clock uncertainty
+    Info (332115):     14.260      0.000     uTsu  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a10
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     5.550
+    Info (332115): Data Required Time :    14.260
+    Info (332115): Slack              :     8.710 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 removal paths (0 violated).  Worst case slack is 0.470
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -removal
+    Info (332115): -stdout
+Info (332115): Path #1: Removal slack is 0.470 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|dffe7
+    Info (332115): To Node      : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|altsyncram_pfc1:altsyncram5|ram_block8a0
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      3.895      3.895  R        clock network delay
+    Info (332115):      3.895      0.000     uTco  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|dffe7
+    Info (332115):      3.895      0.000 RR  CELL  u_core|g_scs.u_scs|d_level_rtl_0|auto_generated|dffe7|q
+    Info (332115):      4.375      0.480 RR    IC  u_core|g_scs.u_scs|d_level_rtl_0|auto_generated|altsyncram5|ram_block8a0|clr0
+    Info (332115):      4.598      0.223 RF  CELL  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|altsyncram_pfc1:altsyncram5|ram_block8a0
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           latch edge time
+    Info (332115):      4.554      4.554  R        clock network delay
+    Info (332115):      4.128     -0.426           clock pessimism removed
+    Info (332115):      4.128      0.000           clock uncertainty
+    Info (332115):      4.128      0.000      uTh  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|altsyncram_pfc1:altsyncram5|ram_block8a0
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     4.598
+    Info (332115): Data Required Time :     4.128
+    Info (332115): Slack              :     0.470 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info: Analyzing Slow 1100mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case setup slack is -2.820
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -2.820            -118.935 clk 
+Info (332146): Worst-case hold slack is 0.110
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.110               0.000 clk 
+Info (332146): Worst-case recovery slack is 8.805
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     8.805               0.000 clk 
+Info (332146): Worst-case removal slack is 0.391
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.391               0.000 clk 
+Info (332146): Worst-case minimum pulse width slack is 3.804
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     3.804               0.000 clk 
+Info (332114): Report Metastability: Found 19 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 19
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 8.119 ns
+    Info (332114): 
+Info (332115): Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -2.820
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -setup
+    Info (332115): -stdout
+Info (332115): Path #1: Setup slack is -2.820 (VIOLATED)
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[1][0]
+    Info (332115): To Node      : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      4.759      4.759  R        clock network delay
+    Info (332115):      4.759      0.000     uTco  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[1][0]
+    Info (332115):      7.902      3.143 RF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Add5~8|resulta[9]
+    Info (332115):      9.018      1.116 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult2~mac|by[9]
+    Info (332115):     11.131      2.113 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Mult2~mac|resulta[7]
+    Info (332115):     12.279      1.148 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult3~mac|by[7]
+    Info (332115):     14.392      2.113 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Mult3~mac|resulta[24]
+    Info (332115):     15.423      1.031 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult4~mac|bx[6]
+    Info (332115):     17.273      1.850 FR  CELL  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):     10.000     10.000           latch edge time
+    Info (332115):     14.227      4.227  R        clock network delay
+    Info (332115):     14.623      0.396           clock pessimism removed
+    Info (332115):     14.453     -0.170           clock uncertainty
+    Info (332115):     14.453      0.000     uTsu  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): 
+    Info (332115): Data Arrival Time  :    17.273
+    Info (332115): Data Required Time :    14.453
+    Info (332115): Slack              :    -2.820 (VIOLATED)
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 hold paths (0 violated).  Worst case slack is 0.110
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -hold
+    Info (332115): -stdout
+Info (332115): Path #1: Hold slack is 0.110 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|line[8][4]
+    Info (332115): To Node      : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      3.885      3.885  R        clock network delay
+    Info (332115):      3.885      0.000     uTco  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|line[8][4]
+    Info (332115):      3.885      0.000 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|line[8][4]|q
+    Info (332115):      4.057      0.172 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Add0~17|dataf
+    Info (332115):      4.127      0.070 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Add0~17|sumout
+    Info (332115):      4.346      0.219 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Add5~8|by[4]
+    Info (332115):      4.451      0.105 FF  CELL  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           latch edge time
+    Info (332115):      4.759      4.759  R        clock network delay
+    Info (332115):      4.341     -0.418           clock pessimism removed
+    Info (332115):      4.341      0.000           clock uncertainty
+    Info (332115):      4.341      0.000      uTh  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     4.451
+    Info (332115): Data Required Time :     4.341
+    Info (332115): Slack              :     0.110 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 recovery paths (0 violated).  Worst case slack is 8.805
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -recovery
+    Info (332115): -stdout
+Info (332115): Path #1: Recovery slack is 8.805 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115): To Node      : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a7
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      4.461      4.461  R        clock network delay
+    Info (332115):      4.461      0.000     uTco  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115):      4.461      0.000 FF  CELL  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|dffe7|q
+    Info (332115):      4.986      0.525 FF    IC  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|altsyncram5|ram_block8a0|clr0
+    Info (332115):      5.562      0.576 FR  CELL  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a7
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):     10.000     10.000           latch edge time
+    Info (332115):     14.117      4.117  R        clock network delay
+    Info (332115):     14.537      0.420           clock pessimism removed
+    Info (332115):     14.367     -0.170           clock uncertainty
+    Info (332115):     14.367      0.000     uTsu  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a7
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     5.562
+    Info (332115): Data Required Time :    14.367
+    Info (332115): Slack              :     8.805 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 removal paths (0 violated).  Worst case slack is 0.391
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -removal
+    Info (332115): -stdout
+Info (332115): Path #1: Removal slack is 0.391 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|dffe7
+    Info (332115): To Node      : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|altsyncram_pfc1:altsyncram5|ram_block8a0
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      3.965      3.965  R        clock network delay
+    Info (332115):      3.965      0.000     uTco  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|dffe7
+    Info (332115):      3.965      0.000 RR  CELL  u_core|g_scs.u_scs|d_level_rtl_0|auto_generated|dffe7|q
+    Info (332115):      4.402      0.437 RR    IC  u_core|g_scs.u_scs|d_level_rtl_0|auto_generated|altsyncram5|ram_block8a0|clr0
+    Info (332115):      4.626      0.224 RF  CELL  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|altsyncram_pfc1:altsyncram5|ram_block8a0
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           latch edge time
+    Info (332115):      4.655      4.655  R        clock network delay
+    Info (332115):      4.235     -0.420           clock pessimism removed
+    Info (332115):      4.235      0.000           clock uncertainty
+    Info (332115):      4.235      0.000      uTh  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_level_rtl_0|shift_taps_0dv:auto_generated|altsyncram_pfc1:altsyncram5|ram_block8a0
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     4.626
+    Info (332115): Data Required Time :     4.235
+    Info (332115): Slack              :     0.391 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info: Analyzing Fast 1100mV 85C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 2.997
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     2.997               0.000 clk 
+Info (332146): Worst-case hold slack is 0.115
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.115               0.000 clk 
+Info (332146): Worst-case recovery slack is 9.207
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.207               0.000 clk 
+Info (332146): Worst-case removal slack is 0.246
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.246               0.000 clk 
+Info (332146): Worst-case minimum pulse width slack is 3.804
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     3.804               0.000 clk 
+Info (332114): Report Metastability: Found 19 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 19
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 8.581 ns
+    Info (332114): 
+Info (332115): Report Timing: Found 1 setup paths (0 violated).  Worst case slack is 2.997
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -setup
+    Info (332115): -stdout
+Info (332115): Path #1: Setup slack is 2.997 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[1][0]
+    Info (332115): To Node      : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      2.595      2.595  R        clock network delay
+    Info (332115):      2.595      0.000     uTco  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[1][0]
+    Info (332115):      4.066      1.471 RF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Add5~8|resulta[9]
+    Info (332115):      4.900      0.834 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult2~mac|by[9]
+    Info (332115):      5.892      0.992 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Mult2~mac|resulta[13]
+    Info (332115):      6.732      0.840 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult3~mac|by[13]
+    Info (332115):      7.724      0.992 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Mult3~mac|resulta[9]
+    Info (332115):      8.536      0.812 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult4~mac|by[9]
+    Info (332115):      9.372      0.836 FR  CELL  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):     10.000     10.000           latch edge time
+    Info (332115):     12.339      2.339  R        clock network delay
+    Info (332115):     12.539      0.200           clock pessimism removed
+    Info (332115):     12.369     -0.170           clock uncertainty
+    Info (332115):     12.369      0.000     uTsu  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     9.372
+    Info (332115): Data Required Time :    12.369
+    Info (332115): Slack              :     2.997 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 hold paths (0 violated).  Worst case slack is 0.115
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -hold
+    Info (332115): -stdout
+Info (332115): Path #1: Hold slack is 0.115 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|line[8][4]
+    Info (332115): To Node      : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      2.135      2.135  R        clock network delay
+    Info (332115):      2.135      0.000     uTco  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|line[8][4]
+    Info (332115):      2.135      0.000 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|line[8][4]|q
+    Info (332115):      2.249      0.114 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Add0~17|dataf
+    Info (332115):      2.286      0.037 FR  CELL  u_core|u_interp|g_ch[0].u_hbf1|Add0~17|sumout
+    Info (332115):      2.425      0.139 RR    IC  u_core|u_interp|g_ch[0].u_hbf1|Add5~8|by[4]
+    Info (332115):      2.502      0.077 RF  CELL  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           latch edge time
+    Info (332115):      2.595      2.595  R        clock network delay
+    Info (332115):      2.387     -0.208           clock pessimism removed
+    Info (332115):      2.387      0.000           clock uncertainty
+    Info (332115):      2.387      0.000      uTh  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     2.502
+    Info (332115): Data Required Time :     2.387
+    Info (332115): Slack              :     0.115 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 recovery paths (0 violated).  Worst case slack is 9.207
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -recovery
+    Info (332115): -stdout
+Info (332115): Path #1: Recovery slack is 9.207 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115): To Node      : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a7
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      2.401      2.401  R        clock network delay
+    Info (332115):      2.401      0.000     uTco  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115):      2.401      0.000 FF  CELL  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|dffe7|q
+    Info (332115):      2.770      0.369 FF    IC  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|altsyncram5|ram_block8a0|clr0
+    Info (332115):      3.102      0.332 FR  CELL  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a7
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):     10.000     10.000           latch edge time
+    Info (332115):     12.270      2.270  R        clock network delay
+    Info (332115):     12.479      0.209           clock pessimism removed
+    Info (332115):     12.309     -0.170           clock uncertainty
+    Info (332115):     12.309      0.000     uTsu  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a7
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     3.102
+    Info (332115): Data Required Time :    12.309
+    Info (332115): Slack              :     9.207 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 removal paths (0 violated).  Worst case slack is 0.246
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -removal
+    Info (332115): -stdout
+Info (332115): Path #1: Removal slack is 0.246 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115): To Node      : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a11
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      2.157      2.157  R        clock network delay
+    Info (332115):      2.157      0.000     uTco  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115):      2.157      0.000 RR  CELL  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|dffe7|q
+    Info (332115):      2.444      0.287 RR    IC  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|altsyncram5|ram_block8a0|clr0
+    Info (332115):      2.579      0.135 RF  CELL  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a11
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           latch edge time
+    Info (332115):      2.542      2.542  R        clock network delay
+    Info (332115):      2.333     -0.209           clock pessimism removed
+    Info (332115):      2.333      0.000           clock uncertainty
+    Info (332115):      2.333      0.000      uTh  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a11
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     2.579
+    Info (332115): Data Required Time :     2.333
+    Info (332115): Slack              :     0.246 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info: Analyzing Fast 1100mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 3.411
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     3.411               0.000 clk 
+Info (332146): Worst-case hold slack is 0.055
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.055               0.000 clk 
+Info (332146): Worst-case recovery slack is 9.286
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.286               0.000 clk 
+Info (332146): Worst-case removal slack is 0.193
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.193               0.000 clk 
+Info (332146): Worst-case minimum pulse width slack is 3.795
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     3.795               0.000 clk 
+Info (332114): Report Metastability: Found 19 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 19
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 8.770 ns
+    Info (332114): 
+Info (332115): Report Timing: Found 1 setup paths (0 violated).  Worst case slack is 3.411
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -setup
+    Info (332115): -stdout
+Info (332115): Path #1: Setup slack is 3.411 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[1][0]
+    Info (332115): To Node      : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      2.581      2.581  R        clock network delay
+    Info (332115):      2.581      0.000     uTco  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[1][0]
+    Info (332115):      4.003      1.422 RF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Add5~8|resulta[9]
+    Info (332115):      4.728      0.725 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult2~mac|by[9]
+    Info (332115):      5.697      0.969 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Mult2~mac|resulta[7]
+    Info (332115):      6.430      0.733 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult3~mac|by[7]
+    Info (332115):      7.399      0.969 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|Mult3~mac|resulta[9]
+    Info (332115):      8.108      0.709 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Mult4~mac|by[9]
+    Info (332115):      8.942      0.834 FR  CELL  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):     10.000     10.000           latch edge time
+    Info (332115):     12.322      2.322  R        clock network delay
+    Info (332115):     12.523      0.201           clock pessimism removed
+    Info (332115):     12.353     -0.170           clock uncertainty
+    Info (332115):     12.353      0.000     uTsu  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|acc[14]
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     8.942
+    Info (332115): Data Required Time :    12.353
+    Info (332115): Slack              :     3.411 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 hold paths (0 violated).  Worst case slack is 0.055
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -hold
+    Info (332115): -stdout
+Info (332115): Path #1: Hold slack is 0.055 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|line[8][4]
+    Info (332115): To Node      : dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      2.083      2.083  R        clock network delay
+    Info (332115):      2.083      0.000     uTco  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|line[8][4]
+    Info (332115):      2.083      0.000 FF  CELL  u_core|u_interp|g_ch[0].u_hbf1|line[8][4]|q
+    Info (332115):      2.181      0.098 FF    IC  u_core|u_interp|g_ch[0].u_hbf1|Add0~17|dataf
+    Info (332115):      2.218      0.037 FR  CELL  u_core|u_interp|g_ch[0].u_hbf1|Add0~17|sumout
+    Info (332115):      2.338      0.120 RR    IC  u_core|u_interp|g_ch[0].u_hbf1|Add5~8|by[4]
+    Info (332115):      2.428      0.090 RF  CELL  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           latch edge time
+    Info (332115):      2.581      2.581  R        clock network delay
+    Info (332115):      2.373     -0.208           clock pessimism removed
+    Info (332115):      2.373      0.000           clock uncertainty
+    Info (332115):      2.373      0.000      uTh  dsp_top:u_core|interpolator:u_interp|hbf:g_ch[0].u_hbf1|pre[0][4]
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     2.428
+    Info (332115): Data Required Time :     2.373
+    Info (332115): Slack              :     0.055 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 recovery paths (0 violated).  Worst case slack is 9.286
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -recovery
+    Info (332115): -stdout
+Info (332115): Path #1: Recovery slack is 9.286 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115): To Node      : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a10
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      2.354      2.354  R        clock network delay
+    Info (332115):      2.354      0.000     uTco  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115):      2.354      0.000 FF  CELL  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|dffe7|q
+    Info (332115):      2.672      0.318 FF    IC  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|altsyncram5|ram_block8a0|clr0
+    Info (332115):      2.994      0.322 FR  CELL  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a10
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):     10.000     10.000           latch edge time
+    Info (332115):     12.239      2.239  R        clock network delay
+    Info (332115):     12.450      0.211           clock pessimism removed
+    Info (332115):     12.280     -0.170           clock uncertainty
+    Info (332115):     12.280      0.000     uTsu  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a10
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     2.994
+    Info (332115): Data Required Time :    12.280
+    Info (332115): Slack              :     9.286 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332115): Report Timing: Found 1 removal paths (0 violated).  Worst case slack is 0.193
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -removal
+    Info (332115): -stdout
+Info (332115): Path #1: Removal slack is 0.193 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115): To Node      : dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a11
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): 
+    Info (332115): Data Arrival Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      2.113      2.113  R        clock network delay
+    Info (332115):      2.113      0.000     uTco  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|dffe7
+    Info (332115):      2.113      0.000 RR  CELL  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|dffe7|q
+    Info (332115):      2.363      0.250 RR    IC  u_core|g_scs.u_scs|d_valid_rtl_0|auto_generated|altsyncram5|ram_block8a0|clr0
+    Info (332115):      2.494      0.131 RF  CELL  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a11
+    Info (332115): 
+    Info (332115): Data Required Path:
+    Info (332115): 
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           latch edge time
+    Info (332115):      2.512      2.512  R        clock network delay
+    Info (332115):      2.301     -0.211           clock pessimism removed
+    Info (332115):      2.301      0.000           clock uncertainty
+    Info (332115):      2.301      0.000      uTh  dsp_top:u_core|scs_baseline:g_scs.u_scs|altshift_taps:d_valid_rtl_0|shift_taps_mev:auto_generated|altsyncram_5jc1:altsyncram5|ram_block8a11
+    Info (332115): 
+    Info (332115): Data Arrival Time  :     2.494
+    Info (332115): Data Required Time :     2.301
+    Info (332115): Slack              :     0.193 
+    Info (332115): ===================================================================
+    Info (332115): 
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 5130 megabytes
+    Info: Processing ended: Mon Nov 30 15:15:20 2026
+    Info: Elapsed time: 00:00:05
+    Info: Total CPU time (on all processors): 00:00:06
+
+

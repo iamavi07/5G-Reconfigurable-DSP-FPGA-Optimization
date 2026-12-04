@@ -1,0 +1,31 @@
+# Experiment D resource sweep: one row per generated precision wrapper (one key at <width>, others at BASE, OPT hybrid
+# point; `joint` = the applied OPT profile); worst EVM / ACLR over SWEEP_SET copied from precision_sweep.csv (n_sym 512);
+# FPGA columns from results/reports/quartus/<wrapper>/ via quartus/extract_reports.py -- TBM until Quartus has run
+wrapper,override_key,override_w,widths,lut_addr_w,iter_h,evm_worst_pct,aclr_worst_db,accepted,alms,registers,dsp_blocks,m10k_bits,m10k_blocks,fmax_mhz,setup_slack_ns,static_mw,dynamic_mw,total_mw,power_coverage_pct
+dsp_top_exp_prec_hbf1_16_rt,hbf1,16,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.262033,-51.068314,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf1_14_rt,hbf1,14,hbf1=14/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.266045,-51.096273,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf1_12_rt,hbf1,12,hbf1=12/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.267697,-51.165568,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf1_10_rt,hbf1,10,hbf1=10/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.280891,-50.650774,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf1_8_rt,hbf1,8,hbf1=8/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.469603,-46.298196,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf2_16_rt,hbf2,16,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.262033,-51.068314,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf2_14_rt,hbf2,14,hbf1=16/hbf2=14/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.264993,-51.099151,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf2_12_rt,hbf2,12,hbf1=16/hbf2=12/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.262778,-51.102730,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf2_10_rt,hbf2,10,hbf1=16/hbf2=10/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.280918,-50.847604,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf2_8_rt,hbf2,8,hbf1=16/hbf2=8/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.372536,-47.711679,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf3_16_rt,hbf3,16,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.262033,-51.068314,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf3_14_rt,hbf3,14,hbf1=16/hbf2=16/hbf3=14/cic_in=16/cordic=16/ang=16,6,8,0.264273,-51.115853,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf3_12_rt,hbf3,12,hbf1=16/hbf2=16/hbf3=12/cic_in=16/cordic=16/ang=16,6,8,0.262862,-51.150629,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf3_10_rt,hbf3,10,hbf1=16/hbf2=16/hbf3=10/cic_in=16/cordic=16/ang=16,6,8,0.274081,-51.009251,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_hbf3_8_rt,hbf3,8,hbf1=16/hbf2=16/hbf3=8/cic_in=16/cordic=16/ang=16,6,8,0.321810,-49.308888,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_cic_in_16_rt,cic_in,16,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.262033,-51.068314,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_cic_in_14_rt,cic_in,14,hbf1=16/hbf2=16/hbf3=16/cic_in=14/cordic=16/ang=16,6,8,0.264545,-51.099947,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_cic_in_12_rt,cic_in,12,hbf1=16/hbf2=16/hbf3=16/cic_in=12/cordic=16/ang=16,6,8,0.263163,-51.163310,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_cic_in_10_rt,cic_in,10,hbf1=16/hbf2=16/hbf3=16/cic_in=10/cordic=16/ang=16,6,8,0.273842,-51.018402,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_cic_in_8_rt,cic_in,8,hbf1=16/hbf2=16/hbf3=16/cic_in=8/cordic=16/ang=16,6,8,0.321744,-49.311791,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_cordic_16_rt,cordic,16,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.262033,-51.068314,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_cordic_14_rt,cordic,14,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=14/ang=16,6,8,0.264333,-51.155405,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_cordic_12_rt,cordic,12,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=12/ang=16,6,8,0.265651,-50.907155,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_cordic_10_rt,cordic,10,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=10/ang=16,6,8,0.285130,-50.754484,0,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_ang_16_rt,ang,16,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=16,6,8,0.262033,-51.068314,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_ang_14_rt,ang,14,hbf1=16/hbf2=16/hbf3=16/cic_in=16/cordic=16/ang=14,6,8,0.264052,-51.216234,1,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM,TBM
+dsp_top_exp_prec_joint_rt,joint,-1,hbf1=11/hbf2=11/hbf3=11/cic_in=11/cordic=13/ang=14,6,8,0.269970,-50.729974,1,2088,2731,18,483,2,78.58,-2.726,411.52,45.33,465.38,0

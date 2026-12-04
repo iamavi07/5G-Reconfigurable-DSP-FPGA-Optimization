@@ -1,0 +1,17 @@
+Analysis & Synthesis Status : Successful - Tue Oct 20 01:28:42 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : dsp_top_baseline
+Top-level Entity Name : dsp_top_baseline
+Family : Cyclone V
+Logic utilization (in ALMs) : N/A
+Total registers : 3524
+Total pins : 2
+Total virtual pins : 124
+Total block memory bits : 519
+Total DSP Blocks : 16
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 0
+Total DLLs : 0
