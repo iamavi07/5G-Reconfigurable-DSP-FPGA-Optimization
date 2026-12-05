@@ -53,11 +53,16 @@ OFDM and high-order QAM signals have a large peak-to-average power ratio. A powe
 
 The complex baseband signal is
 
-$$x[n] = I[n] + jQ[n]$$
+$$
+x[n] = I[n] + jQ[n]
+$$
 
 and its amplitude and phase are
 
-$$A[n] = \sqrt{I^2[n] + Q^2[n]}, \qquad \phi[n] = \operatorname{atan2}\big(Q[n], I[n]\big)$$
+$$
+A[n] = \sqrt{I^2[n] + Q^2[n]}, \qquad
+\phi[n] = \mathrm{atan2}(Q[n], I[n])
+$$
 
 Computing a square root and an arctangent directly is costly in hardware, which is exactly what CORDIC avoids: it uses only shifts and adds.
 
